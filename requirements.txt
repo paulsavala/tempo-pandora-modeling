@@ -1,0 +1,10 @@
+# Python packages for pipeline/ (data download and preparation)
+pandas>=2.2
+numpy
+pyarrow
+h5py
+requests
+rasterio            # 05_pixel_geo.py only
+earthaccess         # 01_download.ipynb: NASA Earthdata login
+harmony-py          # 01_download.ipynb: TEMPO subsetting
+pandora-tools @ git+https://github.com/paulsavala/pandora-tools

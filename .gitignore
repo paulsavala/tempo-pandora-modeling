@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------
+# Data: large or regenerable (not committed)
+# ---------------------------------------------------------------
+# Download caches (~3.5 GB), rebuilt by pipeline/01_download.ipynb
+raw/
+# Full modelling dataset (archived on Zenodo)
+data/full/
+# 70 MB CSV twin of pixel_geo.parquet
+data/geo/pixel_geo.csv
+# Note: data/sample/, data/geo/*.parquet, site_geo.csv, scan_keys.csv ARE committed
+
+# Earlier runs, test datasets, exploratory scripts (kept locally only)
+archive/
+
+# ---------------------------------------------------------------
+# Model outputs: fitted models and per-observation dumps are big;
+# summary tables, figures and text reports under results/ are committed
+# ---------------------------------------------------------------
+*.rds
+*.RData
+*.rda
+results/**/models/
+results/**/07_residuals_for_scoring.csv
+
+# ---------------------------------------------------------------
+# Environments
+# ---------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+
+# ---------------------------------------------------------------
+# R / RStudio
+# ---------------------------------------------------------------
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.Ruserdata
+*.Rcheck/
+
+# ---------------------------------------------------------------
+# LaTeX build files
+# ---------------------------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+
+# ---------------------------------------------------------------
+# Logs, OS and editor clutter
+# ---------------------------------------------------------------
+nohup.out
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json

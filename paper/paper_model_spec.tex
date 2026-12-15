@@ -1,0 +1,101 @@
+% =============================================================================
+% RESULTS: the final fitted model (model B)
+% Notation follows the Methods (Eq. \ref{eq:gamm}).
+% NUMBERS ARE PROVISIONAL: 12-month, 15-site test run with AMF (B_12month_amftest).
+% Regenerate from paper_results.R (table1_*.csv, table2_*.csv) after the full 64-site run.
+% Plain LaTeX: no amsmath, booktabs or threeparttable needed.
+% =============================================================================
+
+\subsection{Final Model}
+\label{sec:finalmodel}
+
+Forward selection retained eight explanatory variables (Table~\ref{tab:selected}). The fitted model is
+\begin{linenomath*}
+\begin{equation}
+\begin{array}{rl}
+y_i = & \beta_0 + a_{s(i)} + b_{d(i)} + f_\mathrm{T}(t_i) + f_\mathrm{W}(w_i) \\[3pt]
+      & {} + f_\mathrm{AMF}\big(\widetilde{\mathrm{AMF}}_i\big) + f_\mathrm{L}(L_i) + f_\mathrm{B}\big(\widetilde{B}_i\big) + f_\mathrm{C}(C_i) \\[3pt]
+      & {} + f_\mathrm{PBL}(H_i) + f_\mathrm{H}(h_i) + f_\mathrm{R}(R_i) + f_\mathrm{SD}(\mathit{SD}_i) + c_{s(i)d(i)} + e_i ,
+\end{array}
+\label{eq:final}
+\end{equation}
+\end{linenomath*}
+with
+\begin{linenomath*}
+\[
+a_s \sim N(0, \sigma_a^2), \quad b_d \sim N(0, \sigma_b^2), \quad c_{sd} \sim N(0, \tau^2), \quad e_i \sim N(0, \sigma^2),
+\]
+\end{linenomath*}
+where, in order of entry, $\widetilde{\mathrm{AMF}}_i = \ln \mathrm{AMF}^{\mathrm{trop}}_i - \overline{\ln \mathrm{AMF}^{\mathrm{trop}}}_{s(i)}$
+is the log TEMPO tropospheric air mass factor relative to its site mean, $L_i$ the NO$_2$ level,
+$\widetilde{B}_i = B_i - \bar{B}_{s(i)}$ the built-up fraction of the TEMPO pixel relative to its site mean, $C_i$ the cloud
+fraction, $H_i$ the boundary-layer height, $h_i$ the local solar time, $R_i$ the surface reflectivity, and $\mathit{SD}_i$
+the heterogeneity. The site-day intercept $c_{sd}$ and the residual $e_i$ together form the error $\varepsilon_i$ of
+Equation~\ref{eq:gamm}. Table~\ref{tab:spec} lists the estimated variance components and base terms.
+
+\begin{table}[ht]
+\centering
+\caption{Explanatory variables selected for the final model, in order of entry.
+$\Delta$AIC entry: change in AIC when the variable was added during forward selection (Section~\ref{sec:selection}).
+$\Delta$AIC dropped: increase in AIC when the variable is removed from the final model.
+Var.\ share: variance of the fitted term as a percentage of the variance of $y$.
+Effect range: minimum and maximum of $100[\exp\{f(x)\}-1]$ between the 1st and 99th percentiles of $x$.
+Bootstrap: percentage of bootstrap replicates in which forward selection chose the variable (Section~\ref{sec:uncertainty}).}
+\label{tab:selected}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rllrrrrrcr}
+\hline
+Step & Variable & Term & \shortstack{$\Delta$AIC\\entry} & edf & $F$ & \shortstack{$\Delta$AIC\\dropped} & \shortstack{Var.\\share (\%)} & \shortstack{Effect\\range (\%)} & \shortstack{Boot-\\strap (\%)} \\
+\hline
+1 & Trop.\ AMF (within site)$^a$ & $f_\mathrm{AMF}$ & $-827.5$ & 1.00 & 1844.2 & 1272.9 & 8.68 & $-17.3$ to $+31.1$ & 100 \\
+2 & NO$_2$ level                      & $f_\mathrm{L}$   & $-437.9$ & 4.61 &   76.0 &  456.7 & 5.79 & $-6.7$ to $+36.3$  & 100 \\
+3 & Built-up fraction (within site)   & $f_\mathrm{B}$   & $-294.7$ & 2.75 &  133.8 &  318.8 & 1.22 & $-7.2$ to $+11.6$  & 100 \\
+4 & Cloud fraction                    & $f_\mathrm{C}$   & $-189.3$ & 3.48 &   56.2 &  191.0 & 0.90 & $-10.3$ to $+2.0$  & 100 \\
+5 & Boundary-layer height             & $f_\mathrm{PBL}$ &  $-74.3$ & 3.54 &   26.7 &   70.4 & 1.02 & $-4.1$ to $+9.4$   &  89 \\
+6 & Local solar time                  & $f_\mathrm{H}$   &  $-46.5$ & 4.38 &   22.2 &   57.3 & 0.47 & $-2.3$ to $+5.9$   &  92 \\
+7 & Surface reflectivity              & $f_\mathrm{R}$   &  $-39.5$ & 3.43 &   12.5 &   42.3 & 0.71 & $-1.9$ to $+9.6$   &  98 \\
+8 & Heterogeneity$^b$            & $f_\mathrm{SD}$  &  $-13.8$ & 1.00 &   22.4 &   13.8 & 0.12 & $-2.6$ to $+2.4$   &  86 \\
+\hline
+\end{tabular}
+\par\smallskip
+\parbox{0.95\textwidth}{\footnotesize
+All terms have $p < 0.001$ (approximate $F$ tests, which overstate significance after selection; Section~\ref{sec:selection}).
+$^a$Linear (edf $=1$): slope $-0.414$ on the log scale per unit of $\widetilde{\mathrm{AMF}}$.
+$^b$Linear (edf $=1$): slope $-0.035$ per unit of heterogeneity.
+Not selected in the final model but chosen in some bootstrap replicates: SZA (81\%), SZA $\times$ cloud fraction (80\%).}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Base terms, random effects and error components of the final model, Equation~\ref{eq:final}.
+Standard deviations are on the log scale (0.10 corresponds to about 10\%).
+$N = 18{,}820$ pairs, 15 sites, 296 days, 2{,}878 site-days.}
+\label{tab:spec}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\hline
+Component & Symbol & \texttt{mgcv} term & Estimate \\
+\hline
+\multicolumn{4}{l}{\emph{Fixed part}} \\
+Intercept              & $\beta_0$          & parametric                                      & $-0.113$ \\
+Seasonal term          & $f_\mathrm{T}$     & \texttt{s(time\_days, k = 12)}                  & edf 5.24, $F = 5.29$, $p < 0.001$ \\
+Day of week            & $f_\mathrm{W}$     & \texttt{s(dow, bs = "cc", k = 5)}               & edf 0.27, $F = 0.10$, $p = 0.32$ \\
+Explanatory variables  &                    & \texttt{s(x, k = 4--6)}                          & Table~\ref{tab:selected} \\
+\hline
+\multicolumn{4}{l}{\emph{Random effects}} \\
+Site                   & $a_s$              & \texttt{s(site, bs = "re")}                     & $\hat\sigma_a = 0.118$ (edf 13.8 of 14) \\
+Day                    & $b_d$              & \texttt{s(day\_f, bs = "re")}                   & $\hat\sigma_b \approx 0$ (edf $<0.001$ of 294) \\
+\hline
+\multicolumn{4}{l}{\emph{Errors}} \\
+Site-day intercept     & $c_{sd}$           & quasi-demeaning by site-day                     & $\hat\tau = 0.119$ \\
+Residual               & $e_i$              &                                                 & $\hat\sigma = 0.209$ \\
+Within site-day correlation & $\tau^2/(\tau^2+\sigma^2)$ &                                     & 0.246 \\
+\hline
+\multicolumn{4}{l}{\emph{Fit}} \\
+$R^2$, base / final model  &                &                                                 & 0.322 / 0.432 \\
+AIC, base / final model    &                &                                                 & 2974.3 / 1050.9 \\
+\hline
+\end{tabular}
+\end{table}
